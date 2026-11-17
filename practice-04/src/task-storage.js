@@ -2,15 +2,10 @@ export const STORAGE_VERSION = 1;
 
 const ALLOWED_PRIORITIES = new Set(["low", "medium", "high"]);
 
-// Все функции принимают объект storage явно, чтобы их можно было проверить
-// без обращения к глобальному window.localStorage. Исключения наружу не выпускаются.
-
 function copyTasks(tasks) {
   return tasks.map((task) => ({ ...task }));
 }
 
-// Проверка полной схемы: массив, поля каждой задачи и уникальность id.
-// Значение не исправляется — данные либо соответствуют схеме, либо отклоняются целиком.
 export function isValidTaskList(value) {
   if (!Array.isArray(value)) return false;
 

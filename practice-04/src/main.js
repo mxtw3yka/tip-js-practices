@@ -40,8 +40,6 @@ const storageKey = isCheckRun
   ? `tip-js-practice-04:checks:${datasetName}`
   : `tip-js-practice-04:${datasetName}`;
 
-// Готовая граница запуска: даже незавершённый или ошибочный модуль хранилища
-// не должен оставлять страницу без диагностического сообщения.
 let loaded;
 try {
   loaded = loadTasks(window.localStorage, storageKey, initialTasks);
@@ -71,8 +69,6 @@ if (loaded.source === "storage") {
   elements.storageStatus.classList.add("is-warning");
 }
 
-// Отрисовка только отражает текущее состояние: чтение и запись localStorage
-// здесь не выполняются, повторный вызов не создаёт побочных эффектов.
 function renderApp() {
   const visibleTasks = getVisibleTasks(currentTasks, currentFilter);
   renderTaskList(elements.list, visibleTasks);
@@ -114,8 +110,6 @@ function showFormErrors(errors) {
   elements.form.reportValidity();
 }
 
-// Одна форма в двух режимах: editingId === null — создание,
-// editingId === id — редактирование. Режим в localStorage не сохраняется.
 function setFormMode(id = null) {
   if (id === null || id === undefined) {
     editingId = null;
@@ -150,7 +144,6 @@ function setFormMode(id = null) {
   return true;
 }
 
-// Сохранение выполняется только после успешной операции над моделью.
 function persistCurrentTasks(successMessage) {
   const saved = saveTasks(window.localStorage, storageKey, currentTasks);
   elements.storageStatus.classList.toggle("is-warning", !saved.ok);
@@ -162,8 +155,6 @@ function persistCurrentTasks(successMessage) {
   return saved;
 }
 
-// Готовая вспомогательная функция из логики ПР3. После полной перерисовки
-// возвращает фокус на действие той же задачи либо на активный фильтр.
 function restoreTaskFocus(id, action) {
   const actionButton = elements.list.querySelector(
     `[data-task-id="${id}"] button[data-action="${action}"]`,
@@ -224,7 +215,6 @@ function handleTaskListClick(event) {
     return;
   }
 
-  // Редактирование только заполняет форму: данные и хранилище не меняются.
   if (action === "edit") {
     setFormMode(id);
     return;
@@ -267,7 +257,6 @@ function handleFilterClick(event) {
   const filter = button.dataset.filter;
   if (filter !== "all" && filter !== "pending" && filter !== "completed") return;
 
-  // Только режим отображения: модель и хранилище не затрагиваются.
   currentFilter = filter;
   elements.message.textContent = "";
   renderApp();
@@ -289,13 +278,9 @@ function handleResetClick() {
     elements.storageStatus.textContent = removal.error;
     elements.message.textContent = `Список восстановлен, но ключ удалить не удалось: ${removal.error}`;
   }
-  // Исходный набор после удаления ключа повторно не сохраняется.
   renderApp();
 }
 
-// Расширение «Вариант Б»: синхронизация двух вкладок одного origin.
-// Событие storage приходит только из другой вкладки; собственная запись
-// локальную отрисовку не заменяет.
 window.addEventListener("storage", (event) => {
   if (event.key !== null && event.key !== storageKey) return;
 

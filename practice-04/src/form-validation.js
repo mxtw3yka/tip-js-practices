@@ -1,16 +1,11 @@
 const ALLOWED_PRIORITIES = new Set(["low", "medium", "high"]);
 
-// Чистая проверка данных формы. DOM и показ сообщений выполняются в main.js.
-// draft: { id, title, priority }; editingId: null либо id редактируемой задачи.
-// Успех: { ok: true, value: { id, title, priority } }.
-// Отказ: { ok: false, errors: { id?: "...", title?: "...", priority?: "..." } }.
 export function validateTaskDraft(draft, tasks, editingId = null) {
   const errors = {};
   const list = Array.isArray(tasks) ? tasks : [];
 
   let id;
   if (editingId !== null) {
-    // Режим редактирования: источник id — editingId, draft.id не используется.
     id = editingId;
     if (!Number.isSafeInteger(id) || id <= 0) {
       errors.id = "Идентификатор редактируемой задачи должен быть положительным целым числом.";
@@ -22,7 +17,6 @@ export function validateTaskDraft(draft, tasks, editingId = null) {
     if (typeof rawId !== "string" && typeof rawId !== "number") {
       errors.id = "Укажите числовой идентификатор от 1 до " + Number.MAX_SAFE_INTEGER + ".";
     } else {
-      // Пустая строка даёт 0 и отклоняется вместе с остальными неверными значениями.
       id = Number(rawId);
       if (rawId === "" || !Number.isSafeInteger(id) || id <= 0) {
         errors.id = "Идентификатор должен быть положительным целым числом.";

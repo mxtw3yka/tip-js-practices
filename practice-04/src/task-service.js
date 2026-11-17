@@ -1,6 +1,3 @@
-// Слой данных ПР2–ПР3, перенесённый в ПР4 без изменения контрактов.
-// Для предусмотренных ошибок возвращается { ok: false, error: "..." }.
-// DOM, localStorage и внешнее состояние в этом модуле не используются.
 
 export function createTask(id, title, priority = "medium") {
   if (!Number.isSafeInteger(id) || id <= 0){
@@ -53,20 +50,32 @@ export function addTask(tasks, id, title, priority = "medium") {
   return {ok: true, tasks: [...tasks, result.task]};
 }
 
+function isValidTaskId(id) {
+  return Number.isSafeInteger(id) && id > 0;
+}
+
+function hasBooleanStatus(completed) {
+  return typeof completed === "boolean";
+}
+
 export function setTaskCompleted(tasks, id, completed) {
-  if (!tasks.some(t=> t.id === id)){
+  if (!isValidTaskId(id)) {
+    return {
+      ok: false,
+      error: "Идентификатор должен быть положительным безопасным целым числом",
+    };
+  }
+  if (!hasBooleanStatus(completed)) {
+    return {ok: false, error: "Статус должен быть равен true или false"};
+  }
+  if (!tasks.some((task) => task.id === id)) {
     return {ok: false, error: "Задача не найдена"};
   }
-  if (typeof completed !== "boolean") {
-    return {ok: false, error: "completed должен быть логическим значением"}
-  }
 
-  const updatedTasks = tasks.map((t) => t.id === id ? {...t, completed} : t);
+  const updatedTasks = tasks.map((task) => task.id === id ? {...task, completed} : task);
 
   return {ok: true, tasks: updatedTasks};
 }
-
-
 
 export function renameTask(tasks, id, title) {
   if (!tasks.some(t=> t.id === id)){
@@ -94,8 +103,6 @@ export function removeTask(tasks, id) {
   return {ok: true, tasks: updatedTasks};
 }
 
-// ПР4: изменение названия и приоритета выбранной задачи.
-// id и completed не изменяются, входной массив и его объекты не мутируют.
 export function updateTask(tasks, id, title, priority) {
   if (!Number.isSafeInteger(id) || id <= 0) {
     return {ok: false, error: "id должен быть положительным безопасным целым числом"};
@@ -103,8 +110,6 @@ export function updateTask(tasks, id, title, priority) {
   if (!tasks.some((task) => task.id === id)) {
     return {ok: false, error: "Задача не найдена"};
   }
-  // Проверки названия и приоритета совпадают с createTask,
-  // но готовое значение completed: false здесь не используется.
   const validation = createTask(id, title, priority);
   if (!validation.ok) return validation;
 
