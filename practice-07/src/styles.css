@@ -1,0 +1,40 @@
+:root { font-family: system-ui, sans-serif; color: #1e293b; background: #f1f5f9; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.page-header { padding: 12px 4px; }
+.page-header h1 { margin-bottom: 4px; }
+.page-header p { color: #475569; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 18px; align-items: start; }
+section { background: white; padding: 20px; border: 1px solid #d5dee9; border-radius: 12px; margin: 16px 0; }
+section h2 { margin-top: 0; font-size: 1.25rem; }
+.stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; }
+.stats h2 { width: 100%; margin-bottom: 0; }
+.stats p { margin: 0; }
+.fields { display: grid; gap: 8px; }
+label { margin-top: 8px; font-weight: 600; }
+input, select, button { font: inherit; padding: 9px 11px; }
+input, select { width: 100%; min-width: 0; border: 1px solid #94a3b8; border-radius: 6px; background: white; color: inherit; }
+button { cursor: pointer; margin: 12px 8px 0 0; border: 1px solid #64748b; border-radius: 6px; background: #f8fafc; color: inherit; }
+button:hover { background: #e2e8f0; }
+.status-filter { display: grid; gap: 8px; margin-top: 8px; }
+.status-filter > span { font-weight: 600; }
+.status-filter > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.status-filter button { margin: 0; }
+.status-filter button.is-active, .status-filter button.is-active:hover { background: #1d4ed8; border-color: #1d4ed8; color: white; }
+:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+ul { list-style: none; padding: 0; margin-bottom: 0; }
+li { border-top: 1px solid #cbd5e1; padding: 16px 0; overflow-wrap: anywhere; }
+.task-heading { display: flex; justify-content: space-between; gap: 12px; }
+.task-heading span { color: #475569; white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions button { margin: 0; }
+.error, [role="alert"] { color: #b91c1c; }
+.error { margin: 0; }
+[aria-invalid="true"] { border-color: #b91c1c; }
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: 1fr; }
+  .form-panel { grid-row: 1; }
+  .task-heading { display: block; }
+  .task-heading span { display: block; }
+}
